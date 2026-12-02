@@ -31,10 +31,23 @@ from starlette.background import BackgroundTask
 
 SITE_ROOT = Path(__file__).resolve().parent.parent
 
-ALLOWED_HOSTS = {
+YOUTUBE_HOSTS = {
     "youtube.com", "www.youtube.com", "m.youtube.com",
     "music.youtube.com", "youtu.be",
     "youtube-nocookie.com", "www.youtube-nocookie.com",
+}
+
+ALLOWED_HOSTS = YOUTUBE_HOSTS | {
+    "instagram.com", "www.instagram.com",
+    "tiktok.com", "www.tiktok.com", "m.tiktok.com",
+    "vm.tiktok.com", "vt.tiktok.com",
+    "twitter.com", "www.twitter.com", "x.com", "www.x.com",
+    "facebook.com", "www.facebook.com", "m.facebook.com", "fb.watch",
+    "vimeo.com", "www.vimeo.com",
+    "dailymotion.com", "www.dailymotion.com", "dai.ly",
+    "reddit.com", "www.reddit.com", "old.reddit.com",
+    "twitch.tv", "www.twitch.tv", "clips.twitch.tv",
+    "soundcloud.com", "www.soundcloud.com",
 }
 
 # ---------------------------------------------------------------- rate limit
@@ -62,7 +75,7 @@ def rate_limited(ip: str, kind: str) -> bool:
 
 
 # ---------------------------------------------------------------- validation
-def validate_youtube_url(url: str) -> str | None:
+def validate_url(url: str) -> str | None:
     """Return an error message, or None if the URL looks acceptable."""
     if not url or len(url) > 500:
         return "The URL is invalid."
@@ -71,13 +84,16 @@ def validate_youtube_url(url: str) -> str | None:
         return "The URL is invalid."
     host = (parsed.hostname or "").lower()
     if host not in ALLOWED_HOSTS:
-        return "Only YouTube URLs are supported."
-    if host == "youtu.be":
-        if len(parsed.path.strip("/")) < 5:
-            return "This URL could not be recognized as a video URL."
-    elif "/watch" not in parsed.path and "/shorts/" not in parsed.path \
-            and "/live/" not in parsed.path and "/embed/" not in parsed.path:
-        return "Please enter the URL of a video page."
+        return ("This site is not supported. Supported sites: YouTube, "
+                "Instagram, TikTok, X, Facebook, Vimeo, Dailymotion, "
+                "Reddit, Twitch, and SoundCloud.")
+    if host in YOUTUBE_HOSTS:
+        if host == "youtu.be":
+            if len(parsed.path.strip("/")) < 5:
+                return "This URL could not be recognized as a video URL."
+        elif "/watch" not in parsed.path and "/shorts/" not in parsed.path \
+                and "/live/" not in parsed.path and "/embed/" not in parsed.path:
+            return "Please enter the URL of a video page."
     return None
 
 
@@ -109,7 +125,11 @@ def build_format_list(info: dict) -> list[dict]:
     audios = [f for f in formats if f.get("vcodec") == "none" and f.get("filesize")]
     best_audio_size = max((f["filesize"] for f in audios), default=0)
 
+    has_video = any(f.get("vcodec") not in (None, "none") for f in formats)
+
     for h in MP4_HEIGHTS:
+        if not has_video:
+            break
         if max_height is None or h <= max_height or h == MP4_HEIGHTS[0]:
             size = None
             cand = [f["filesize"] for f in formats
@@ -137,6 +157,11 @@ def friendly_error(e: Exception, fallback: str) -> str:
                 "be fetched. Please try again later.")
     if "Private video" in msg or "Video unavailable" in msg:
         return "This video cannot be fetched (it may be private or deleted)."
+    if "login" in msg.lower() or "Login required" in msg or "cookies" in msg.lower():
+        return ("This post requires a login to view, so it cannot be "
+                "fetched. Try a public post instead.")
+    if "Unsupported URL" in msg:
+        return "This URL is not supported."
     if "age" in msg.lower() and "confirm" in msg.lower():
         return "Age-restricted videos cannot be fetched."
     return fallback
@@ -158,14 +183,32 @@ def sanitize_filename(name: str, ext: str) -> str:
 PLAYER_CLIENT_SETS = [["web"], ["web_safari"], ["android"], ["ios"], ["tv"]]
 
 
+def _with_proxy(opts: dict) -> dict:
+    # Optional outbound proxy (e.g. a residential ISP proxy) set via the
+    # PROXY_URL environment variable, e.g. http://user:pass@host:port or
+    # socks5://user:pass@host:port. Unset = direct connection.
+    proxy = os.environ.get("PROXY_URL", "").strip()
+    if proxy:
+        opts["proxy"] = proxy
+    return opts
+
+
 def _client_opts(base: dict, clients: list) -> dict:
     opts = dict(base)
     opts["extractor_args"] = {"youtube": {"player_client": clients}}
-    return opts
+    return _with_proxy(opts)
+
+
+def _is_youtube(url: str) -> bool:
+    host = (urlparse(url).hostname or "").lower()
+    return host in YOUTUBE_HOSTS
 
 
 def fetch_info(url: str) -> dict:
     base = {"quiet": True, "no_warnings": True, "noplaylist": True}
+    if not _is_youtube(url):
+        with yt_dlp.YoutubeDL(_with_proxy(dict(base))) as ydl:
+            return ydl.extract_info(url, download=False)
     last_error = None
     for clients in PLAYER_CLIENT_SETS:
         try:
@@ -178,6 +221,13 @@ def fetch_info(url: str) -> dict:
 
 def download_with_clients(url: str, base_opts: dict, kind: str):
     """Download trying each player client; return (info, file path)."""
+    if not _is_youtube(url):
+        with yt_dlp.YoutubeDL(_with_proxy(dict(base_opts))) as ydl:
+            info = ydl.extract_info(url, download=True)
+            path = ydl.prepare_filename(info)
+            if kind == "mp3":
+                path = str(Path(path).with_suffix(".mp3"))
+            return info, path
     last_error = None
     for clients in PLAYER_CLIENT_SETS:
         try:
@@ -208,7 +258,7 @@ def api_info(request: Request, url: str = Query(...)):
     if rate_limited(client_ip(request), "info"):
         return JSONResponse({"error": "Too many requests. Please wait a moment and try again."},
                             status_code=429)
-    err = validate_youtube_url(url)
+    err = validate_url(url)
     if err:
         return JSONResponse({"error": err}, status_code=400)
     try:
@@ -239,7 +289,7 @@ def api_download(request: Request, url: str = Query(...),
     if rate_limited(client_ip(request), "download"):
         return JSONResponse({"error": "You have reached the download limit. Please wait a moment and try again."},
                             status_code=429)
-    err = validate_youtube_url(url)
+    err = validate_url(url)
     if err:
         return JSONResponse({"error": err}, status_code=400)
     if format not in FORMAT_SELECTORS:
