@@ -4,35 +4,37 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content="TubeGet is a free TikTok video downloader. Save TikTok videos without watermark in HD MP4 or MP3. Also works with Instagram, YouTube, X, Facebook and more. No sign-up, works right in your browser." />
+    <meta name="description" content="TubeGet is a free TikTok video downloader. Save TikTok videos without watermark in HD MP4 or MP3. No sign-up, works right in your browser." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TubeGet" />
     <meta property="og:title" content="TubeGet | Free TikTok Video Downloader - No Watermark" />
-    <meta property="og:description" content="Download TikTok videos without watermark as HD MP4 or MP3 for free. Also works with Instagram, YouTube, X and more. No sign-up, nothing to install." />
+    <meta property="og:description" content="Download TikTok videos without watermark as HD MP4 or MP3 for free. No sign-up, nothing to install." />
     <meta property="og:url" content="https://tubeget.onrender.com/" />
     <meta property="og:image" content="https://tubeget.onrender.com/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="TubeGet | Free TikTok Video Downloader - No Watermark" />
-    <meta name="twitter:description" content="Download TikTok videos without watermark as HD MP4 or MP3 for free. Also works with Instagram, YouTube, X and more. No sign-up, nothing to install." />
+    <meta name="twitter:description" content="Download TikTok videos without watermark as HD MP4 or MP3 for free. No sign-up, nothing to install." />
     <meta name="twitter:image" content="https://tubeget.onrender.com/og-image.png" />
     <link rel="icon" href="data:," />
     <title>TubeGet | Free TikTok Video Downloader - No Watermark, HD MP4 & MP3</title>
     <style>
       :root {
-        --accent: #cc0000;
-        --accent-dark: #a30000;
-        --ink: #1a1a1a;
-        --ink-soft: #444;
-        --ink-faint: #666;
-        --line: #e2e2e2;
-        --surface: #f7f7f7;
-        --error: #c00000;
+        --accent: #fe2c55;
+        --accent-dark: #d91e42;
+        --cyan: #25f4ee;
+        --ink: #ffffff;
+        --ink-soft: #d8d8de;
+        --ink-faint: #9a9aa5;
+        --line: #2a2a35;
+        --surface: #12121a;
+        --field: #16161f;
+        --error: #ff6b81;
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
       body {
         margin: 0;
-        background: #fff;
+        background: #000;
         color: var(--ink);
         font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
         font-size: 16px;
@@ -66,7 +68,12 @@
         line-height: 1.2;
       }
       .logo:hover { text-decoration: none; }
-      .logo .logo-accent { color: var(--accent); }
+      .logo .logo-accent {
+        background: linear-gradient(90deg, var(--cyan), var(--accent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
       nav ul {
         display: flex;
         flex-wrap: wrap;
@@ -83,18 +90,27 @@
         align-items: center;
         min-height: 36px;
       }
-      nav a:hover { color: var(--accent); text-decoration: none; }
+      nav a:hover { color: var(--cyan); text-decoration: none; }
 
       /* ---------- Hero ---------- */
       .hero {
         padding: 48px 0 8px;
         text-align: center;
+        background:
+          radial-gradient(560px 260px at 15% 0%, rgba(37, 244, 238, 0.13), transparent 60%),
+          radial-gradient(560px 260px at 85% 0%, rgba(254, 44, 85, 0.13), transparent 60%);
       }
       .hero h1 {
         font-size: 34px;
         line-height: 1.35;
         margin: 0 0 14px;
         font-weight: 800;
+      }
+      .hero h1 .grad {
+        background: linear-gradient(90deg, var(--cyan), var(--accent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
       }
       .hero .lead {
         color: var(--ink-soft);
@@ -114,14 +130,15 @@
         padding: 12px 16px;
         font-size: 16px;
         font-family: inherit;
-        border: 2px solid #cfcfcf;
+        border: 2px solid #2f2f3a;
         border-radius: 8px;
-        background: #fff;
+        background: var(--field);
         color: var(--ink);
       }
+      .dl-form input[type="url"]::placeholder { color: #71717e; }
       .dl-form input[type="url"]:focus {
         outline: none;
-        border-color: var(--accent);
+        border-color: var(--cyan);
       }
       .dl-form button {
         flex: 0 0 auto;
@@ -135,8 +152,9 @@
         border: none;
         border-radius: 8px;
         cursor: pointer;
+        box-shadow: 4px 4px 0 rgba(37, 244, 238, 0.55);
       }
-      .dl-form button:hover:not(:disabled) { background: var(--accent-dark); }
+      .dl-form button:hover:not(:disabled) { background: var(--accent-dark); box-shadow: 4px 4px 0 rgba(37, 244, 238, 0.8); }
       .dl-form button:disabled { opacity: 0.55; cursor: wait; }
 
       .form-error {
@@ -158,7 +176,7 @@
         border: 1px solid var(--line);
         border-radius: 10px;
         padding: 20px;
-        background: #fff;
+        background: var(--surface);
       }
       .result.show { display: block; }
       .result-head {
@@ -209,13 +227,13 @@
         font-size: 15px;
         font-weight: 600;
         font-family: inherit;
-        color: var(--accent);
-        background: #fff;
-        border: 1.5px solid var(--accent);
+        color: var(--cyan);
+        background: transparent;
+        border: 1.5px solid var(--cyan);
         border-radius: 8px;
         cursor: pointer;
       }
-      .format-btn:hover { background: var(--accent); color: #fff; }
+      .format-btn:hover { background: var(--cyan); color: #000; }
       .format-btn .size {
         font-weight: 400;
         font-size: 13px;
@@ -248,17 +266,17 @@
       }
       .trust-badges li::before {
         content: "✓ ";
-        color: var(--accent);
+        color: var(--cyan);
         font-weight: 700;
       }
 
       /* ---------- Ad placeholder ---------- */
       .ad-slot {
         margin: 40px auto;
-        border: 1.5px dashed #c9c9c9;
+        border: 1.5px dashed #2c2c38;
         border-radius: 8px;
-        background: var(--surface);
-        color: #999;
+        background: #0b0b10;
+        color: #55555f;
         min-height: 110px;
         display: flex;
         align-items: center;
@@ -270,13 +288,13 @@
       /* ---------- Download gate ---------- */
       .dl-gate {
         position: fixed; inset: 0; z-index: 1000;
-        background: rgba(0, 0, 0, 0.55);
+        background: rgba(0, 0, 0, 0.75);
         display: flex; align-items: center; justify-content: center;
         padding: 16px;
       }
       .dl-gate[hidden] { display: none; }
       .dl-gate-box {
-        background: #fff; border-radius: 12px; max-width: 560px; width: 100%;
+        background: #161823; color: var(--ink); border: 1px solid var(--line); border-radius: 12px; max-width: 560px; width: 100%;
         padding: 28px 24px; text-align: center;
         max-height: 92vh; overflow: auto;
       }
@@ -288,7 +306,7 @@
         background: var(--accent); color: #fff; border: none; cursor: pointer;
         font-size: 16px; font-weight: 700; padding: 13px 34px; border-radius: 8px;
       }
-      .dl-gate-btn:disabled { background: #bbb; cursor: not-allowed; }
+      .dl-gate-btn:disabled { background: #3a3a46; color: #8a8a96; cursor: not-allowed; }
       .dl-gate-cancel {
         display: block; margin: 14px auto 0; background: none; border: none;
         color: var(--ink-faint); cursor: pointer; font-size: 13.5px;
@@ -327,7 +345,7 @@
         width: 38px;
         height: 38px;
         border-radius: 50%;
-        background: var(--accent);
+        background: linear-gradient(135deg, var(--cyan), var(--accent));
         color: #fff;
         font-weight: 800;
         font-size: 18px;
@@ -345,12 +363,14 @@
         padding: 16px 20px;
         font-size: 15px;
         color: var(--ink-soft);
+        background: #0d0d13;
       }
       .note-box strong { color: var(--ink); }
       .note-box ul { margin: 8px 0 0; padding-left: 1.3em; }
       .note-box li { margin: 2px 0; }
       code {
-        background: #f0f0f0;
+        background: #23232f;
+        color: #f0f0f5;
         border-radius: 4px;
         padding: 1px 6px;
         font-size: 0.92em;
@@ -369,6 +389,7 @@
         border: 1px solid var(--line);
         border-radius: 10px;
         padding: 20px;
+        background: var(--surface);
       }
       .features h3 {
         margin: 0 0 6px;
@@ -382,7 +403,7 @@
         width: 24px;
         height: 24px;
         border-radius: 50%;
-        background: var(--accent);
+        background: linear-gradient(135deg, var(--cyan), var(--accent));
         color: #fff;
         font-size: 14px;
         display: inline-flex;
@@ -397,7 +418,7 @@
       details {
         border: 1px solid var(--line);
         border-radius: 10px;
-        background: #fff;
+        background: var(--surface);
       }
       details summary {
         cursor: pointer;
@@ -415,7 +436,7 @@
         content: "+";
         position: absolute;
         right: 18px;
-        color: var(--accent);
+        color: var(--cyan);
         font-weight: 700;
       }
       details[open ] summary::after { content: "-"; }
@@ -430,7 +451,7 @@
       footer {
         margin-top: 56px;
         border-top: 1px solid var(--line);
-        background: var(--surface);
+        background: #08080c;
       }
       .footer-inner { padding-top: 30px; padding-bottom: 34px; }
       footer nav ul { gap: 4px 24px; margin-bottom: 16px; }
@@ -486,11 +507,11 @@
     <main class="wrap">
       <!-- Hero / downloader -->
       <div class="hero">
-        <h1>Free TikTok Video Downloader - No Watermark</h1>
-        <p class="lead">Paste a TikTok link and save the video without the watermark, as an HD MP4 video or MP3 audio file. Instagram, YouTube, X, Facebook and more are also supported. Free, no sign-up - it works right in your browser on PC and smartphone.</p>
+        <h1>Free TikTok Video Downloader - <span class="grad">No Watermark</span></h1>
+        <p class="lead">Paste a TikTok link and save the video without the watermark, as an HD MP4 video or MP3 audio file. Free, no sign-up - it works right in your browser on PC and smartphone.</p>
 
         <form class="dl-form" id="dl-form" novalidate>
-          <input type="url" id="url-input" placeholder="Paste a TikTok link (or Instagram, YouTube, X...)" autocomplete="off" inputmode="url" aria-label="Video URL" />
+          <input type="url" id="url-input" placeholder="Paste a TikTok link here..." autocomplete="off" inputmode="url" aria-label="Video URL" />
           <button type="submit" id="dl-button">Download</button>
         </form>
         <p class="form-error" id="form-error" role="alert"></p>
@@ -546,7 +567,7 @@
             <span class="step-num">1</span>
             <div>
               <h3>Copy the URL</h3>
-              <p>Open the video you want to save in the TikTok app or on another supported site (Instagram, YouTube, X...), tap the share button, and copy its link.</p>
+              <p>Open the video you want to save in the TikTok app, tap the share button, and copy the link.</p>
             </div>
           </li>
           <li>
@@ -573,14 +594,12 @@
         </ol>
 
         <div class="note-box">
-          <strong>Supported sites and URL formats</strong>
+          <strong>Supported TikTok link formats</strong>
           <ul>
-            <li>TikTok: <code>tiktok.com/@user/video/…</code> and <code>vm.tiktok.com</code> / <code>vt.tiktok.com</code> short links - saved without watermark</li>
-            <li>Instagram: posts and Reels (<code>instagram.com/p/…</code> and <code>/reel/…</code>) - many posts require a login and cannot be fetched</li>
-            <li>YouTube: <code>youtube.com/watch?v=…</code>, <code>youtu.be/…</code>, <code>youtube.com/shorts/…</code> - some videos may be unavailable</li>
-            <li>X (Twitter), Facebook, Vimeo, Dailymotion, Reddit, Twitch, SoundCloud: public post and video pages</li>
+            <li>Video pages: <code>tiktok.com/@user/video/…</code></li>
+            <li>Short share links: <code>vm.tiktok.com/…</code>, <code>vt.tiktok.com/…</code>, <code>tiktok.com/t/…</code></li>
           </ul>
-          <p style="margin: 12px 0 0;">Private videos, age-restricted videos, and members-only content cannot be fetched. Some sites (such as Instagram and Facebook) also block posts that require a login. Please only download content you have the rights or permission to save.</p>
+          <p style="margin: 12px 0 0;">Private videos, age-restricted videos, and region-restricted videos cannot be fetched. Please only download content you have the rights or permission to save.</p>
         </div>
       </section>
 
@@ -602,11 +621,11 @@
           </li>
           <li>
             <h3><span class="tick">✓</span>Up to 1080p</h3>
-            <p>Choose MP4 quality from 360p up to 1080p (Full HD) where the source offers it; the available qualities depend on the original video.</p>
+            <p>Choose MP4 quality from 360p up to 1080p (Full HD) where the source offers it; the available qualities depend on the original TikTok video.</p>
           </li>
           <li>
             <h3><span class="tick">✓</span>MP3 Audio Extraction</h3>
-            <p>Extract just the audio from a video and save it as an MP3. Choose between 128kbps and 320kbps.</p>
+            <p>Extract just the sound from a TikTok video and save it as an MP3. Choose between 128kbps and 320kbps.</p>
           </li>
         </ul>
       </section>
@@ -685,7 +704,7 @@
           <details>
             <summary>My download failed. What should I do?</summary>
             <div class="answer">
-              <p>Private videos, age-restricted videos, region-restricted videos, and videos that are currently live streaming cannot be fetched. Some sites also block posts that require a login (this affects many Instagram and Facebook posts), and some YouTube videos are unavailable. The service may also become temporarily unavailable due to changes on a platform's side. Please try again later, or check that the URL is correct.</p>
+              <p>Private videos, age-restricted videos, region-restricted videos, and videos that are currently live streaming cannot be fetched. The service may also become temporarily unavailable due to changes on TikTok's side. Please try again later, or check that the link is correct.</p>
             </div>
           </details>
           <details>
@@ -713,9 +732,15 @@
             </div>
           </details>
           <details>
-            <summary>Which sites are supported?</summary>
+            <summary>Which TikTok links work?</summary>
             <div class="answer">
-              <p>TikTok works best, including watermark-free downloads. Instagram (posts and Reels), YouTube, X (Twitter), Facebook, Vimeo, Dailymotion, Reddit, Twitch, and SoundCloud are also supported. Public posts work best - content that requires a login, is private, or is age-restricted cannot be fetched, and some YouTube videos are unavailable.</p>
+              <p>Regular video page links (tiktok.com/@user/video/...) and the short links created by the share button (vm.tiktok.com, vt.tiktok.com, tiktok.com/t/...) both work. Private or age-restricted videos cannot be fetched.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Can I download just the sound from a TikTok?</summary>
+            <div class="answer">
+              <p>Yes. After pasting the link, choose one of the MP3 options (128kbps or 320kbps) instead of an MP4 quality, and only the audio will be saved.</p>
             </div>
           </details>
         </div>
@@ -731,7 +756,7 @@
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
-        <p class="footer-note">This service is not affiliated with YouTube LLC or Google LLC. "YouTube" is a trademark of Google LLC.</p>
+        <p class="footer-note">This service is not affiliated with TikTok or ByteDance Ltd. "TikTok" is a trademark of ByteDance Ltd.</p>
         <p class="copyright">© 2026 TubeGet</p>
       </div>
     </footer>
@@ -907,7 +932,7 @@
           hideError();
           result.classList.remove('show');
           if (!url) {
-            showError('Please enter a video URL.');
+            showError('Please enter a TikTok video URL.');
             input.focus();
             return;
           }
