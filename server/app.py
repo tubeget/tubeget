@@ -149,11 +149,13 @@ def sanitize_filename(name: str, ext: str) -> str:
 
 
 # ------------------------------------------------------------ yt-dlp access
-# YouTube often answers data-center IPs with a "Sign in to confirm you're
-# not a bot" challenge on the default web client. The alternative player
-# clients are not challenged the same way, so try them in order and use
-# the first one that answers.
-PLAYER_CLIENT_SETS = [["android"], ["ios"], ["tv"], ["web_safari"], ["web"]]
+# YouTube answers data-center IPs with a "Sign in to confirm you're not
+# a bot" challenge. The bgutil PO Token provider runs locally (started
+# by start.sh on 127.0.0.1:4416) and the bgutil yt-dlp plugin fetches
+# tokens from it automatically, which makes the web clients usable
+# again. Try the web clients first (full format lists), then the app
+# clients as a fallback.
+PLAYER_CLIENT_SETS = [["web"], ["web_safari"], ["android"], ["ios"], ["tv"]]
 
 
 def _client_opts(base: dict, clients: list) -> dict:
