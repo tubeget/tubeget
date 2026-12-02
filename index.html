@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content="TubeGetは、YouTube動画をMP4・MP3で保存できる無料のオンラインダウンローダーです。登録不要、ブラウザだけで使えます。" />
+    <meta name="description" content="TubeGet is a free online downloader that lets you save YouTube videos as MP4 or MP3. No sign-up required — it works right in your browser." />
     <link rel="icon" href="data:," />
-    <title>TubeGet｜YouTube動画ダウンローダー</title>
+    <title>TubeGet | YouTube Video Downloader</title>
     <style>
       :root {
         --accent: #cc0000;
@@ -24,7 +24,7 @@
         margin: 0;
         background: #fff;
         color: var(--ink);
-        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
         font-size: 16px;
         line-height: 1.75;
         -webkit-text-size-adjust: 100%;
@@ -235,7 +235,35 @@
         letter-spacing: 0.15em;
       }
 
-      /* ---------- Download gate ---------- */ .dl-gate { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; } .dl-gate[hidden] { display: none; } .dl-gate-box { background: #fff; border-radius: 12px; max-width: 560px; width: 100%; padding: 28px 24px; text-align: center; max-height: 92vh; overflow: auto; } .dl-gate-box h3 { margin: 0 0 8px; font-size: 20px; } .dl-gate-note { color: var(--ink-faint); font-size: 13.5px; margin: 0 0 16px; } .dl-gate-count { font-size: 34px; font-weight: 800; margin: 8px 0 16px; } .dl-gate-ad { min-height: 90px; margin: 0 auto 18px; overflow: hidden; } .dl-gate-btn { background: var(--accent); color: #fff; border: none; cursor: pointer; font-size: 16px; font-weight: 700; padding: 13px 34px; border-radius: 8px; } .dl-gate-btn:disabled { background: #bbb; cursor: not-allowed; } .dl-gate-cancel { display: block; margin: 14px auto 0; background: none; border: none; color: var(--ink-faint); cursor: pointer; font-size: 13.5px; text-decoration: underline; } /* ---------- Sections ---------- */
+      /* ---------- Download gate ---------- */
+      .dl-gate {
+        position: fixed; inset: 0; z-index: 1000;
+        background: rgba(0, 0, 0, 0.55);
+        display: flex; align-items: center; justify-content: center;
+        padding: 16px;
+      }
+      .dl-gate[hidden] { display: none; }
+      .dl-gate-box {
+        background: #fff; border-radius: 12px; max-width: 560px; width: 100%;
+        padding: 28px 24px; text-align: center;
+        max-height: 92vh; overflow: auto;
+      }
+      .dl-gate-box h3 { margin: 0 0 8px; font-size: 20px; }
+      .dl-gate-note { color: var(--ink-faint); font-size: 13.5px; margin: 0 0 16px; }
+      .dl-gate-count { font-size: 34px; font-weight: 800; margin: 8px 0 16px; }
+      .dl-gate-ad { min-height: 90px; margin: 0 auto 18px; overflow: hidden; }
+      .dl-gate-btn {
+        background: var(--accent); color: #fff; border: none; cursor: pointer;
+        font-size: 16px; font-weight: 700; padding: 13px 34px; border-radius: 8px;
+      }
+      .dl-gate-btn:disabled { background: #bbb; cursor: not-allowed; }
+      .dl-gate-cancel {
+        display: block; margin: 14px auto 0; background: none; border: none;
+        color: var(--ink-faint); cursor: pointer; font-size: 13.5px;
+        text-decoration: underline;
+      }
+
+      /* ---------- Sections ---------- */
       section { padding: 26px 0 6px; }
       section h2 {
         font-size: 24px;
@@ -352,13 +380,13 @@
       }
       details summary::-webkit-details-marker { display: none; }
       details summary::after {
-        content: "＋";
+        content: "+";
         position: absolute;
         right: 18px;
         color: var(--accent);
         font-weight: 700;
       }
-      details[open ] summary::after { content: "－"; }
+      details[open ] summary::after { content: "-"; }
       details .answer {
         padding: 0 20px 17px;
         color: var(--ink-soft);
@@ -400,21 +428,23 @@
       }
     </style>
     <!-- ============================================================
-         Adsterra の Popunder / Social Bar コードはここに貼る
-         （アカウント作成→サイト承認後に発行されるコードに置き換える）
+         Paste the Adsterra Popunder / Social Bar code here
+         (replace with the code issued after account creation and site approval)
          ============================================================ -->
-  <script data-cfasync="false" src="https://bellnewyork.org/14/b6a46afd9279f86743931d55ba826f3d"></script><script data-cfasync="false" src="https://accountut.com/1/50143aacf121f676213091f2bbd18728"></script></head>
+    <script data-cfasync="false" src="https://bellnewyork.org/14/b6a46afd9279f86743931d55ba826f3d"></script>
+    <script data-cfasync="false" src="https://accountut.com/1/50143aacf121f676213091f2bbd18728"></script>
+  </head>
   <body>
     <header>
       <div class="wrap header-inner">
         <a class="logo" href="index.html">Tube<span class="logo-accent">Get</span></a>
-        <nav aria-label="メインナビゲーション">
+        <nav aria-label="Main navigation">
           <ul>
-            <li><a href="index.html#howto">使い方</a></li>
-            <li><a href="index.html#faq">よくある質問</a></li>
-            <li><a href="terms.html">利用規約</a></li>
-            <li><a href="privacy.html">プライバシーポリシー</a></li>
-            <li><a href="contact.html">お問い合わせ</a></li>
+            <li><a href="index.html#howto">How to Use</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
       </div>
@@ -423,12 +453,12 @@
     <main class="wrap">
       <!-- Hero / downloader -->
       <div class="hero">
-        <h1>YouTube動画ダウンローダー</h1>
-        <p class="lead">YouTube動画のURLを貼り付けるだけで、MP4動画やMP3音声として保存できます。登録不要・無料で、パソコンでもスマートフォンでもブラウザだけで使えます。</p>
+        <h1>YouTube Video Downloader</h1>
+        <p class="lead">Just paste a YouTube video URL to save it as an MP4 video or MP3 audio file. Free with no sign-up, and it works entirely in your browser on both desktop and mobile.</p>
 
         <form class="dl-form" id="dl-form" novalidate>
-          <input type="url" id="url-input" placeholder="YouTube動画のURLを貼り付け（例：https://www.youtube.com/watch?v=…）" autocomplete="off" inputmode="url" aria-label="YouTube動画のURL" />
-          <button type="submit" id="dl-button">ダウンロード</button>
+          <input type="url" id="url-input" placeholder="Paste a YouTube video URL (e.g. https://www.youtube.com/watch?v=…)" autocomplete="off" inputmode="url" aria-label="YouTube video URL" />
+          <button type="submit" id="dl-button">Download</button>
         </form>
         <p class="form-error" id="form-error" role="alert"></p>
 
@@ -437,142 +467,164 @@
             <span id="result-thumb-slot"></span>
             <div class="result-meta">
               <p class="result-title" id="result-title"></p>
-              <p class="result-sub"><span id="result-uploader"></span>・長さ <span id="result-duration"></span></p>
+              <p class="result-sub"><span id="result-uploader"></span> · Duration <span id="result-duration"></span></p>
             </div>
           </div>
           <div class="format-group" id="video-group" hidden>
-            <h3>動画（MP4）</h3>
+            <h3>Video (MP4)</h3>
             <div class="format-list" id="video-list"></div>
           </div>
           <div class="format-group" id="audio-group" hidden>
-            <h3>音声（MP3）</h3>
+            <h3>Audio (MP3)</h3>
             <div class="format-list" id="audio-list"></div>
           </div>
         </div>
 
-        <p class="rights-note">ダウンロードは、ご自身が権利を持つコンテンツ、または権利者から許可を得たコンテンツにのみご利用ください。</p>
+        <p class="rights-note">Please use downloads only for content you own the rights to, or content you have permission from the rights holder to download.</p>
       </div>
 
       <!-- Ad placeholder 1 -->
-      <!-- 広告スロット1（ヒーロー直下）: Adsterra のバナー広告コード（728×90等）をこの div の中に貼る -->
-      <div class="ad-slot"><script> atOptions = { 'key' : '1b2d063ed7e0d8dfedcb2a16d1ddc346', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script><script data-cfasync="false" src="https://bellnewyork.org/22/1b2d063ed7e0d8dfedcb2a16d1ddc346"></script></div>
+      <!-- Ad slot 1 (below the hero): paste the Adsterra banner ad code (728x90 etc.) inside this div -->
+      <div class="ad-slot">
+        <script>
+          atOptions = {
+            'key' : '1b2d063ed7e0d8dfedcb2a16d1ddc346',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bellnewyork.org/22/1b2d063ed7e0d8dfedcb2a16d1ddc346"></script>
+      </div>
 
       <!-- How to -->
       <section id="howto">
-        <h2>使い方</h2>
+        <h2>How to Use</h2>
         <ol class="steps">
           <li>
             <span class="step-num">1</span>
             <div>
-              <h3>URLをコピー</h3>
-              <p>保存したいYouTube動画を開き、アドレスバーのURL、または共有ボタンから表示されるリンクをコピーします。</p>
+              <h3>Copy the URL</h3>
+              <p>Open the YouTube video you want to save and copy the URL from the address bar, or the link shown by the Share button.</p>
             </div>
           </li>
           <li>
             <span class="step-num">2</span>
             <div>
-              <h3>このページに貼り付けて「ダウンロード」</h3>
-              <p>コピーしたURLを上の入力欄に貼り付け、「ダウンロード」ボタンを押します。動画情報が表示されるまで少しお待ちください。</p>
+              <h3>Paste it on this page and click "Download"</h3>
+              <p>Paste the copied URL into the field above and click the "Download" button. Please wait a moment for the video information to appear.</p>
             </div>
           </li>
           <li>
             <span class="step-num">3</span>
             <div>
-              <h3>形式を選ぶ</h3>
-              <p>動画として保存する場合はMP4（360p／480p／720p／1080pから画質を選択）、音声だけを保存する場合はMP3（128kbps／320kbps）を選びます。ボタンの目安容量も参考にしてください。</p>
+              <h3>Choose a format</h3>
+              <p>To save as video, choose MP4 (select the quality from 360p / 480p / 720p / 1080p). To save audio only, choose MP3 (128kbps / 320kbps). The estimated file size on each button is a helpful guide.</p>
             </div>
           </li>
           <li>
             <span class="step-num">4</span>
             <div>
-              <h3>保存</h3>
-              <p>形式ボタンを押すとダウンロードが始まります。保存先はお使いのブラウザのダウンロードフォルダ（iPhoneの場合は「ファイル」アプリ）です。</p>
+              <h3>Save the file</h3>
+              <p>Clicking a format button starts the download. Files are saved to your browser's download folder (on iPhone, in the Files app).</p>
             </div>
           </li>
         </ol>
 
         <div class="note-box">
-          <strong>対応しているURL形式</strong>
+          <strong>Supported URL formats</strong>
           <ul>
-            <li><code>youtube.com/watch?v=…</code>（通常の動画ページ）</li>
-            <li><code>youtu.be/…</code>（短縮URL）</li>
-            <li><code>youtube.com/shorts/…</code>（Shorts）</li>
-            <li><code>music.youtube.com/…</code>（YouTube Music）</li>
+            <li><code>youtube.com/watch?v=…</code> (standard video page)</li>
+            <li><code>youtu.be/…</code> (short URL)</li>
+            <li><code>youtube.com/shorts/…</code> (Shorts)</li>
+            <li><code>music.youtube.com/…</code> (YouTube Music)</li>
           </ul>
-          <p style="margin: 12px 0 0;">非公開動画・年齢制限のある動画・メンバー限定動画は取得できません。公開されている動画でも、権利者の許諾がないコンテンツのダウンロードはお控えください。</p>
+          <p style="margin: 12px 0 0;">Private videos, age-restricted videos, and members-only videos cannot be fetched. Even for public videos, please do not download content without the rights holder's permission.</p>
         </div>
       </section>
 
       <!-- Features -->
       <section id="features">
-        <h2>TubeGetの特徴</h2>
+        <h2>Why TubeGet</h2>
         <ul class="features">
           <li>
-            <h3><span class="tick">✓</span>登録不要</h3>
-            <p>アカウント登録やログインは一切不要です。URLを貼るだけですぐに使えます。</p>
+            <h3><span class="tick">✓</span>No Sign-Up</h3>
+            <p>No account registration or login is required at all. Just paste a URL and start using it right away.</p>
           </li>
           <li>
-            <h3><span class="tick">✓</span>ソフトウェア不要</h3>
-            <p>アプリや拡張機能のインストールは不要で、ブラウザだけですべて完結します。</p>
+            <h3><span class="tick">✓</span>No Software Needed</h3>
+            <p>No apps or browser extensions to install — everything works right in your browser.</p>
           </li>
           <li>
-            <h3><span class="tick">✓</span>最大1080p対応</h3>
-            <p>MP4は360pから1080p（フルHD）まで、元の動画が対応する画質から選んで保存できます。</p>
+            <h3><span class="tick">✓</span>Up to 1080p</h3>
+            <p>Save MP4 videos from 360p up to 1080p (Full HD), choosing from the qualities the original video offers.</p>
           </li>
           <li>
-            <h3><span class="tick">✓</span>MP3音声抽出</h3>
-            <p>動画から音声だけを取り出してMP3で保存できます。128kbpsと320kbpsから選べます。</p>
+            <h3><span class="tick">✓</span>MP3 Audio Extraction</h3>
+            <p>Extract just the audio from a video and save it as an MP3. Choose between 128kbps and 320kbps.</p>
           </li>
         </ul>
       </section>
 
-      <!-- 広告スロット2（FAQ直前）: Adsterra のバナー広告コード（728×90等）をこの div の中に貼る -->
-      <div class="ad-slot"><script> atOptions = { 'key' : '1b2d063ed7e0d8dfedcb2a16d1ddc346', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script><script data-cfasync="false" src="https://bellnewyork.org/22/1b2d063ed7e0d8dfedcb2a16d1ddc346"></script></div>
+      <!-- Ad slot 2 (before the FAQ): paste the Adsterra banner ad code (728x90 etc.) inside this div -->
+      <div class="ad-slot">
+        <script>
+          atOptions = {
+            'key' : '1b2d063ed7e0d8dfedcb2a16d1ddc346',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bellnewyork.org/22/1b2d063ed7e0d8dfedcb2a16d1ddc346"></script>
+      </div>
 
       <!-- FAQ -->
       <section id="faq">
-        <h2>よくある質問</h2>
+        <h2>FAQ</h2>
         <div class="faq-list">
           <details>
-            <summary>無料で使えますか？</summary>
+            <summary>Is it free to use?</summary>
             <div class="answer">
-              <p>はい、すべての機能を無料でご利用いただけます。登録や料金の支払いは不要です。サイトの運営は広告収入でまかなっています。</p>
+              <p>Yes, all features are completely free. No registration or payment is required. The site is supported by advertising revenue.</p>
             </div>
           </details>
           <details>
-            <summary>ダウンロードした動画をSNSに再アップロードしてもよいですか？</summary>
+            <summary>Can I re-upload downloaded videos to social media?</summary>
             <div class="answer">
-              <p>いいえ。他人の動画を無断で再アップロードする行為は著作権侵害にあたるため、おやめください。本サービスは、ご自身が権利を持つ動画のバックアップ、著作権フリー素材、クリエイティブ・コモンズ作品、権利者から許可を得たコンテンツの保存を想定しています。</p>
+              <p>No. Re-uploading someone else's videos without permission is copyright infringement, so please don't. This service is intended for backing up videos you own the rights to, royalty-free material, Creative Commons works, and content you have permission from the rights holder to save.</p>
             </div>
           </details>
           <details>
-            <summary>1080pが表示されません。なぜですか？</summary>
+            <summary>Why isn't 1080p shown?</summary>
             <div class="answer">
-              <p>選択できる画質は、元の動画の画質が上限になります。元の動画が720pまでしか用意されていない場合、1080pは表示されません。</p>
+              <p>The qualities you can choose are capped by the quality of the original video. If the original video is only available up to 720p, 1080p will not appear.</p>
             </div>
           </details>
           <details>
-            <summary>ダウンロードに失敗します。どうすればよいですか？</summary>
+            <summary>My download failed. What should I do?</summary>
             <div class="answer">
-              <p>非公開動画、年齢制限のある動画、地域制限のある動画、ライブ配信中の動画などは取得できません。また、YouTube側の仕様変更により一時的に使えなくなることもあります。時間をおいて再度お試しいただくか、URLが正しいかをご確認ください。</p>
+              <p>Private videos, age-restricted videos, region-restricted videos, and videos that are currently live streaming cannot be fetched. The service may also become temporarily unavailable due to changes on YouTube's side. Please try again later, or check that the URL is correct.</p>
             </div>
           </details>
           <details>
-            <summary>スマートフォンでも使えますか？</summary>
+            <summary>Can I use it on a smartphone?</summary>
             <div class="answer">
-              <p>はい、スマートフォンのブラウザからそのまま使えます。iPhoneではダウンロードしたファイルは「ファイル」アプリに保存されます。Androidではダウンロードフォルダに保存されます。</p>
+              <p>Yes, it works in your smartphone's browser just as it is. On iPhone, downloaded files are saved in the Files app. On Android, they are saved in the Downloads folder.</p>
             </div>
           </details>
           <details>
-            <summary>入力したURLやダウンロード履歴は保存されますか？</summary>
+            <summary>Are the URLs I enter or my download history stored?</summary>
             <div class="answer">
-              <p>入力したURLは変換処理のために一時的にサーバーへ送信されますが、恒久的に保存することはありません。ダウンロード履歴も保存していません。</p>
+              <p>URLs you enter are sent to our server temporarily for the conversion process, but they are never stored permanently. We do not store your download history either.</p>
             </div>
           </details>
           <details>
-            <summary>MP3の128kbpsと320kbpsは何が違いますか？</summary>
+            <summary>What's the difference between MP3 128kbps and 320kbps?</summary>
             <div class="answer">
-              <p>数値が大きいほど音質が良くなる代わりに、ファイル容量も大きくなります。会話や朗読が中心の動画なら128kbpsで十分なことが多く、音楽を良い音で楽しみたい場合は320kbpsがおすすめです。</p>
+              <p>A higher number means better sound quality, but also a larger file size. For videos mainly of speech or narration, 128kbps is usually enough; if you want to enjoy music in good quality, 320kbps is recommended.</p>
             </div>
           </details>
         </div>
@@ -581,17 +633,28 @@
 
     <footer>
       <div class="wrap footer-inner">
-        <nav aria-label="フッターナビゲーション">
+        <nav aria-label="Footer navigation">
           <ul>
-            <li><a href="terms.html">利用規約</a></li>
-            <li><a href="privacy.html">プライバシーポリシー</a></li>
-            <li><a href="contact.html">お問い合わせ</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
-        <p class="footer-note">本サービスはYouTube LLCおよびGoogle LLCとは関係ありません。「YouTube」はGoogle LLCの商標です。</p>
+        <p class="footer-note">This service is not affiliated with YouTube LLC or Google LLC. "YouTube" is a trademark of Google LLC.</p>
         <p class="copyright">© 2026 TubeGet</p>
       </div>
-    </footer><div id="dl-gate" class="dl-gate" hidden role="dialog" aria-modal="true" aria-labelledby="dl-gate-title"><div class="dl-gate-box"><h3 id="dl-gate-title">ダウンロードを準備しています</h3><p class="dl-gate-note">広告が別タブで表示される場合があります。タイマーが終わるとダウンロードを開始できます。</p><div class="dl-gate-count"><span id="dl-gate-sec">10</span>秒</div><div id="dl-gate-ad" class="dl-gate-ad"></div><button id="dl-gate-start" class="dl-gate-btn" type="button" disabled>お待ちください…</button><button id="dl-gate-cancel" class="dl-gate-cancel" type="button">キャンセル</button></div></div>
+    </footer>
+
+    <div id="dl-gate" class="dl-gate" hidden role="dialog" aria-modal="true" aria-labelledby="dl-gate-title">
+      <div class="dl-gate-box">
+        <h3 id="dl-gate-title">Preparing your download…</h3>
+        <p class="dl-gate-note">An ad may open in a new tab. You can start your download once the timer finishes.</p>
+        <div class="dl-gate-count"><span id="dl-gate-sec">10</span> sec</div>
+        <div id="dl-gate-ad" class="dl-gate-ad"></div>
+        <button id="dl-gate-start" class="dl-gate-btn" type="button" disabled>Please wait…</button>
+        <button id="dl-gate-cancel" class="dl-gate-cancel" type="button">Cancel</button>
+      </div>
+    </div>
 
     <script>
       (function () {
@@ -608,7 +671,71 @@
         var audioGroup = document.getElementById('audio-group');
         var videoList = document.getElementById('video-list');
         var audioList = document.getElementById('audio-list');
-        var defaultButtonText = button.textContent; /* Adsterra Smartlink (Direct Link) のURL。ユニットを作成したらここに設定する。 */ var SMARTLINK_URL = 'https://ardance.org/4/9def0d000d97eb6cdbe9c777782f2674'; var GATE_SECONDS = 10; var gate = document.getElementById('dl-gate'); var gateSec = document.getElementById('dl-gate-sec'); var gateStart = document.getElementById('dl-gate-start'); var gateCancel = document.getElementById('dl-gate-cancel'); var gateAd = document.getElementById('dl-gate-ad'); var gateTimer = null; var gateTarget = ''; var gateAdLoaded = false; var smartlinkOpened = false; function loadGateAd() { if (gateAdLoaded) return; gateAdLoaded = true; var s1 = document.createElement('script'); s1.text = "atOptions = { 'key' : '1b2d063ed7e0d8dfedcb2a16d1ddc346', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };"; gateAd.appendChild(s1); var s2 = document.createElement('script'); s2.setAttribute('data-cfasync', 'false'); s2.src = 'https://bellnewyork.org/22/1b2d063ed7e0d8dfedcb2a16d1ddc346'; gateAd.appendChild(s2); } function closeGate() { if (gateTimer) { clearInterval(gateTimer); gateTimer = null; } gate.hidden = true; } function openGate(target) { gateTarget = target; loadGateAd(); var remain = GATE_SECONDS; gateSec.textContent = remain; gateStart.disabled = true; gateStart.textContent = 'お待ちください…'; gate.hidden = false; if (gateTimer) clearInterval(gateTimer); gateTimer = setInterval(function () { remain -= 1; if (remain <= 0) { clearInterval(gateTimer); gateTimer = null; gateSec.textContent = '0'; gateStart.disabled = false; gateStart.textContent = 'ダウンロードを開始'; } else { gateSec.textContent = remain; } }, 1000); } gateStart.addEventListener('click', function () { if (SMARTLINK_URL && !smartlinkOpened) { smartlinkOpened = true; window.open(SMARTLINK_URL, '_blank'); } var target = gateTarget; closeGate(); if (target) window.location.href = target; }); gateCancel.addEventListener('click', closeGate);
+        var defaultButtonText = button.textContent;
+
+        // Adsterra Smartlink (Direct Link) URL. Set this once the unit has been created.
+        var SMARTLINK_URL = 'https://ardance.org/4/9def0d000d97eb6cdbe9c777782f2674';
+        var GATE_SECONDS = 10;
+
+        var gate = document.getElementById('dl-gate');
+        var gateSec = document.getElementById('dl-gate-sec');
+        var gateStart = document.getElementById('dl-gate-start');
+        var gateCancel = document.getElementById('dl-gate-cancel');
+        var gateAd = document.getElementById('dl-gate-ad');
+        var gateTimer = null;
+        var gateTarget = '';
+        var gateAdLoaded = false;
+        var smartlinkOpened = false;
+
+        function loadGateAd() {
+          if (gateAdLoaded) return;
+          gateAdLoaded = true;
+          var s1 = document.createElement('script');
+          s1.text = "atOptions = { 'key' : '1b2d063ed7e0d8dfedcb2a16d1ddc346', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };";
+          gateAd.appendChild(s1);
+          var s2 = document.createElement('script');
+          s2.setAttribute('data-cfasync', 'false');
+          s2.src = 'https://bellnewyork.org/22/1b2d063ed7e0d8dfedcb2a16d1ddc346';
+          gateAd.appendChild(s2);
+        }
+
+        function closeGate() {
+          if (gateTimer) { clearInterval(gateTimer); gateTimer = null; }
+          gate.hidden = true;
+        }
+
+        function openGate(target) {
+          gateTarget = target;
+          loadGateAd();
+          var remain = GATE_SECONDS;
+          gateSec.textContent = remain;
+          gateStart.disabled = true;
+          gateStart.textContent = 'Please wait…';
+          gate.hidden = false;
+          if (gateTimer) clearInterval(gateTimer);
+          gateTimer = setInterval(function () {
+            remain -= 1;
+            if (remain <= 0) {
+              clearInterval(gateTimer); gateTimer = null;
+              gateSec.textContent = '0';
+              gateStart.disabled = false;
+              gateStart.textContent = 'Start Download';
+            } else {
+              gateSec.textContent = remain;
+            }
+          }, 1000);
+        }
+
+        gateStart.addEventListener('click', function () {
+          if (SMARTLINK_URL && !smartlinkOpened) {
+            smartlinkOpened = true;
+            window.open(SMARTLINK_URL, '_blank');
+          }
+          var target = gateTarget;
+          closeGate();
+          if (target) window.location.href = target;
+        });
+        gateCancel.addEventListener('click', closeGate);
 
         function formatDuration(sec) {
           sec = Math.max(0, Math.floor(Number(sec) || 0));
@@ -624,7 +751,7 @@
           var units = ['B', 'KB', 'MB', 'GB'];
           var i = 0;
           while (n >= 1024 && i < units.length - 1) { n /= 1024; i++; }
-          return '約' + (i === 0 ? Math.round(n) : n.toFixed(1)) + ' ' + units[i];
+          return 'approx. ' + (i === 0 ? Math.round(n) : n.toFixed(1)) + ' ' + units[i];
         }
 
         function showError(msg) {
@@ -647,7 +774,7 @@
           if (sizeText) {
             var size = document.createElement('span');
             size.className = 'size';
-            size.textContent = '（' + sizeText + '）';
+            size.textContent = '(' + sizeText + ')';
             btn.appendChild(size);
           }
           btn.addEventListener('click', function () {
@@ -662,7 +789,7 @@
           if (data.thumbnail) {
             var img = document.createElement('img');
             img.src = data.thumbnail;
-            img.alt = '動画のサムネイル';
+            img.alt = 'Video thumbnail';
             thumbSlot.appendChild(img);
           }
           titleEl.textContent = data.title || '';
@@ -689,25 +816,25 @@
           hideError();
           result.classList.remove('show');
           if (!url) {
-            showError('YouTube動画のURLを入力してください。');
+            showError('Please enter a YouTube video URL.');
             input.focus();
             return;
           }
           button.disabled = true;
-          button.textContent = '動画情報を取得しています…';
+          button.textContent = 'Fetching video info…';
           fetch('/api/info?url=' + encodeURIComponent(url))
             .then(function (res) {
               return res.json().then(function (data) { return { ok: res.ok, data: data }; });
             })
             .then(function (r) {
               if (!r.ok || (r.data && r.data.error)) {
-                showError((r.data && r.data.error) || '動画情報を取得できませんでした。');
+                showError((r.data && r.data.error) || 'Could not fetch the video information.');
                 return;
               }
               renderResult(r.data);
             })
             .catch(function () {
-              showError('動画情報の取得に失敗しました。URLをご確認のうえ、しばらくしてから再度お試しください。');
+              showError('Failed to fetch the video information. Please check the URL and try again in a moment.');
             })
             .finally(function () {
               button.disabled = false;
