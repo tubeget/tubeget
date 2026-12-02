@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: tubeget
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
