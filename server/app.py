@@ -65,19 +65,19 @@ def rate_limited(ip: str, kind: str) -> bool:
 def validate_youtube_url(url: str) -> str | None:
     """Return an error message, or None if the URL looks acceptable."""
     if not url or len(url) > 500:
-        return "URLが不正です。"
+        return "The URL is invalid."
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https"):
-        return "URLが不正です。"
+        return "The URL is invalid."
     host = (parsed.hostname or "").lower()
     if host not in ALLOWED_HOSTS:
-        return "YouTubeのURLのみ対応しています。"
+        return "Only YouTube URLs are supported."
     if host == "youtu.be":
         if len(parsed.path.strip("/")) < 5:
-            return "動画URLとして認識できませんでした。"
+            return "This URL could not be recognized as a video URL."
     elif "/watch" not in parsed.path and "/shorts/" not in parsed.path \
             and "/live/" not in parsed.path and "/embed/" not in parsed.path:
-        return "動画ページのURLを入力してください。"
+        return "Please enter the URL of a video page."
     return None
 
 
@@ -130,15 +130,15 @@ def build_format_list(info: dict) -> list[dict]:
 
 
 def friendly_error(e: Exception, fallback: str) -> str:
-    """Map yt-dlp errors to user-facing Japanese messages."""
+    """Map yt-dlp errors to user-facing messages."""
     msg = str(e)
     if "Sign in to confirm" in msg or "not a bot" in msg:
-        return ("YouTube側のbot確認のため取得できませんでした。"
-                "時間をおいて再度お試しください。")
+        return ("YouTube is asking for a bot check, so the video could not "
+                "be fetched. Please try again later.")
     if "Private video" in msg or "Video unavailable" in msg:
-        return "この動画は取得できません（非公開または削除された可能性があります）。"
+        return "This video cannot be fetched (it may be private or deleted)."
     if "age" in msg.lower() and "confirm" in msg.lower():
-        return "年齢制限のある動画は取得できません。"
+        return "Age-restricted videos cannot be fetched."
     return fallback
 
 
@@ -206,7 +206,7 @@ def client_ip(request: Request) -> str:
 @app.get("/api/info")
 def api_info(request: Request, url: str = Query(...)):
     if rate_limited(client_ip(request), "info"):
-        return JSONResponse({"error": "リクエストが多すぎます。しばらく待ってからお試しください。"},
+        return JSONResponse({"error": "Too many requests. Please wait a moment and try again."},
                             status_code=429)
     err = validate_youtube_url(url)
     if err:
@@ -216,10 +216,10 @@ def api_info(request: Request, url: str = Query(...)):
     except yt_dlp.utils.DownloadError as e:
         return JSONResponse(
             {"error": friendly_error(
-                e, "動画情報を取得できませんでした。非公開・年齢制限・地域制限のある動画は取得できません。")},
+                e, "Could not fetch the video information. Private, age-restricted, and region-restricted videos cannot be fetched.")},
             status_code=422)
     except Exception:
-        return JSONResponse({"error": "サーバーエラーが発生しました。"}, status_code=500)
+        return JSONResponse({"error": "A server error occurred."}, status_code=500)
 
     thumbs = info.get("thumbnails") or []
     thumbnail = info.get("thumbnail") or (thumbs[-1]["url"] if thumbs else "")
@@ -237,13 +237,13 @@ def api_info(request: Request, url: str = Query(...)):
 def api_download(request: Request, url: str = Query(...),
                  format: str = Query(..., alias="format")):
     if rate_limited(client_ip(request), "download"):
-        return JSONResponse({"error": "ダウンロード回数の上限に達しました。しばらく待ってからお試しください。"},
+        return JSONResponse({"error": "You have reached the download limit. Please wait a moment and try again."},
                             status_code=429)
     err = validate_youtube_url(url)
     if err:
         return JSONResponse({"error": err}, status_code=400)
     if format not in FORMAT_SELECTORS:
-        return JSONResponse({"error": "形式が不正です。"}, status_code=400)
+        return JSONResponse({"error": "Invalid format."}, status_code=400)
 
     kind, _, value = format.partition("-")
     tmpdir = tempfile.mkdtemp(prefix="tubeget-")
@@ -272,11 +272,11 @@ def api_download(request: Request, url: str = Query(...),
         shutil.rmtree(tmpdir, ignore_errors=True)
         return JSONResponse(
             {"error": friendly_error(
-                e, "ダウンロードに失敗しました。対応していない動画の可能性があります。")},
+                e, "The download failed. This video may not be supported.")},
             status_code=422)
     except Exception:
         shutil.rmtree(tmpdir, ignore_errors=True)
-        return JSONResponse({"error": "サーバーエラーが発生しました。"}, status_code=500)
+        return JSONResponse({"error": "A server error occurred."}, status_code=500)
 
     if not os.path.isfile(path):
         # merged/converted output may have a different suffix; take the
@@ -284,7 +284,7 @@ def api_download(request: Request, url: str = Query(...),
         produced = [p for p in Path(tmpdir).iterdir() if p.is_file()]
         if not produced:
             shutil.rmtree(tmpdir, ignore_errors=True)
-            return JSONResponse({"error": "ファイルの生成に失敗しました。"},
+            return JSONResponse({"error": "Failed to generate the file."},
                                 status_code=500)
         path = str(produced[0])
 
