@@ -4,19 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content="TubeGet is a free online video downloader. Save videos from YouTube, Instagram, TikTok, X, Facebook, Vimeo and more as MP4 or MP3. No sign-up, works right in your browser." />
+    <meta name="description" content="TubeGet is a free TikTok video downloader. Save TikTok videos without watermark in HD MP4 or MP3. Also works with Instagram, YouTube, X, Facebook and more. No sign-up, works right in your browser." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TubeGet" />
-    <meta property="og:title" content="TubeGet | Free Online Video Downloader" />
-    <meta property="og:description" content="Download videos from YouTube, Instagram, TikTok, X, Facebook and more as MP4 or MP3 for free. No sign-up, nothing to install." />
+    <meta property="og:title" content="TubeGet | Free TikTok Video Downloader - No Watermark" />
+    <meta property="og:description" content="Download TikTok videos without watermark as HD MP4 or MP3 for free. Also works with Instagram, YouTube, X and more. No sign-up, nothing to install." />
     <meta property="og:url" content="https://tubeget.onrender.com/" />
     <meta property="og:image" content="https://tubeget.onrender.com/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="TubeGet | Free Online Video Downloader" />
-    <meta name="twitter:description" content="Download videos from YouTube, Instagram, TikTok, X and more as MP4 or MP3 for free. No sign-up, nothing to install." />
+    <meta name="twitter:title" content="TubeGet | Free TikTok Video Downloader - No Watermark" />
+    <meta name="twitter:description" content="Download TikTok videos without watermark as HD MP4 or MP3 for free. Also works with Instagram, YouTube, X and more. No sign-up, nothing to install." />
     <meta name="twitter:image" content="https://tubeget.onrender.com/og-image.png" />
     <link rel="icon" href="data:," />
-    <title>TubeGet | Free Online Video Downloader - YouTube, Instagram, TikTok & More</title>
+    <title>TubeGet | Free TikTok Video Downloader - No Watermark, HD MP4 & MP3</title>
     <style>
       :root {
         --accent: #cc0000;
@@ -486,11 +486,11 @@
     <main class="wrap">
       <!-- Hero / downloader -->
       <div class="hero">
-        <h1>Free Online Video Downloader - Fast & Safe</h1>
-        <p class="lead">Paste a video URL from YouTube, Instagram, TikTok, X, Facebook, Vimeo and more, and save it as an MP4 video or MP3 audio file. Free, no sign-up - it works right in your browser on PC and smartphone.</p>
+        <h1>Free TikTok Video Downloader - No Watermark</h1>
+        <p class="lead">Paste a TikTok link and save the video without the watermark, as an HD MP4 video or MP3 audio file. Instagram, YouTube, X, Facebook and more are also supported. Free, no sign-up - it works right in your browser on PC and smartphone.</p>
 
         <form class="dl-form" id="dl-form" novalidate>
-          <input type="url" id="url-input" placeholder="Paste a video URL (YouTube, Instagram, TikTok, X...)" autocomplete="off" inputmode="url" aria-label="Video URL" />
+          <input type="url" id="url-input" placeholder="Paste a TikTok link (or Instagram, YouTube, X...)" autocomplete="off" inputmode="url" aria-label="Video URL" />
           <button type="submit" id="dl-button">Download</button>
         </form>
         <p class="form-error" id="form-error" role="alert"></p>
@@ -516,6 +516,7 @@
         <p class="rights-note">Please use downloads only for content you own the rights to, or content you have permission from the rights holder to download.</p>
         <ul class="trust-badges">
           <li>100% Free</li>
+          <li>No watermark</li>
           <li>No sign-up</li>
           <li>Nothing to install</li>
           <li>No download history stored</li>
@@ -545,7 +546,7 @@
             <span class="step-num">1</span>
             <div>
               <h3>Copy the URL</h3>
-              <p>Open the video you want to save on YouTube, Instagram, TikTok, X, or another supported site, and copy its URL from the address bar or the share button.</p>
+              <p>Open the video you want to save in the TikTok app or on another supported site (Instagram, YouTube, X...), tap the share button, and copy its link.</p>
             </div>
           </li>
           <li>
@@ -574,9 +575,9 @@
         <div class="note-box">
           <strong>Supported sites and URL formats</strong>
           <ul>
-            <li>YouTube: <code>youtube.com/watch?v=…</code>, <code>youtu.be/…</code>, <code>youtube.com/shorts/…</code>, <code>music.youtube.com/…</code></li>
-            <li>Instagram: posts and Reels (<code>instagram.com/p/…</code> and <code>/reel/…</code>)</li>
-            <li>TikTok: <code>tiktok.com/@user/video/…</code> and <code>vm.tiktok.com</code> short links</li>
+            <li>TikTok: <code>tiktok.com/@user/video/…</code> and <code>vm.tiktok.com</code> / <code>vt.tiktok.com</code> short links - saved without watermark</li>
+            <li>Instagram: posts and Reels (<code>instagram.com/p/…</code> and <code>/reel/…</code>) - many posts require a login and cannot be fetched</li>
+            <li>YouTube: <code>youtube.com/watch?v=…</code>, <code>youtu.be/…</code>, <code>youtube.com/shorts/…</code> - some videos may be unavailable</li>
             <li>X (Twitter), Facebook, Vimeo, Dailymotion, Reddit, Twitch, SoundCloud: public post and video pages</li>
           </ul>
           <p style="margin: 12px 0 0;">Private videos, age-restricted videos, and members-only content cannot be fetched. Some sites (such as Instagram and Facebook) also block posts that require a login. Please only download content you have the rights or permission to save.</p>
@@ -587,6 +588,10 @@
       <section id="features">
         <h2>Why TubeGet</h2>
         <ul class="features">
+          <li>
+            <h3><span class="tick">✓</span>No Watermark</h3>
+            <p>TikTok videos are saved clean, without the TikTok logo watermark burned into the picture - ready to keep, edit, or share where you have the rights to do so.</p>
+          </li>
           <li>
             <h3><span class="tick">✓</span>No Sign-Up</h3>
             <p>No account registration or login is required at all. Just paste a URL and start using it right away.</p>
@@ -654,6 +659,12 @@
         <h2>FAQ</h2>
         <div class="faq-list">
           <details>
+            <summary>Can I download TikTok videos without a watermark?</summary>
+            <div class="answer">
+              <p>Yes. When you save a TikTok video with TubeGet, the file is delivered without the TikTok watermark. Just paste the video link, choose MP4 quality, and download.</p>
+            </div>
+          </details>
+          <details>
             <summary>Is it free to use?</summary>
             <div class="answer">
               <p>Yes, all features are completely free. No registration or payment is required. The site is supported by advertising revenue.</p>
@@ -674,7 +685,7 @@
           <details>
             <summary>My download failed. What should I do?</summary>
             <div class="answer">
-              <p>Private videos, age-restricted videos, region-restricted videos, and videos that are currently live streaming cannot be fetched. The service may also become temporarily unavailable due to changes on YouTube's side. Please try again later, or check that the URL is correct.</p>
+              <p>Private videos, age-restricted videos, region-restricted videos, and videos that are currently live streaming cannot be fetched. Some sites also block posts that require a login (this affects many Instagram and Facebook posts), and some YouTube videos are unavailable. The service may also become temporarily unavailable due to changes on a platform's side. Please try again later, or check that the URL is correct.</p>
             </div>
           </details>
           <details>
@@ -704,7 +715,7 @@
           <details>
             <summary>Which sites are supported?</summary>
             <div class="answer">
-              <p>YouTube, Instagram (posts and Reels), TikTok, X (Twitter), Facebook, Vimeo, Dailymotion, Reddit, Twitch, and SoundCloud. Public posts work best - content that requires a login, is private, or is age-restricted cannot be fetched.</p>
+              <p>TikTok works best, including watermark-free downloads. Instagram (posts and Reels), YouTube, X (Twitter), Facebook, Vimeo, Dailymotion, Reddit, Twitch, and SoundCloud are also supported. Public posts work best - content that requires a login, is private, or is age-restricted cannot be fetched, and some YouTube videos are unavailable.</p>
             </div>
           </details>
         </div>
