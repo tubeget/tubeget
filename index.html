@@ -235,7 +235,7 @@
         letter-spacing: 0.15em;
       }
 
-      /* ---------- Sections ---------- */
+      /* ---------- Download gate ---------- */ .dl-gate { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; } .dl-gate[hidden] { display: none; } .dl-gate-box { background: #fff; border-radius: 12px; max-width: 560px; width: 100%; padding: 28px 24px; text-align: center; max-height: 92vh; overflow: auto; } .dl-gate-box h3 { margin: 0 0 8px; font-size: 20px; } .dl-gate-note { color: var(--ink-faint); font-size: 13.5px; margin: 0 0 16px; } .dl-gate-count { font-size: 34px; font-weight: 800; margin: 8px 0 16px; } .dl-gate-ad { min-height: 90px; margin: 0 auto 18px; overflow: hidden; } .dl-gate-btn { background: var(--accent); color: #fff; border: none; cursor: pointer; font-size: 16px; font-weight: 700; padding: 13px 34px; border-radius: 8px; } .dl-gate-btn:disabled { background: #bbb; cursor: not-allowed; } .dl-gate-cancel { display: block; margin: 14px auto 0; background: none; border: none; color: var(--ink-faint); cursor: pointer; font-size: 13.5px; text-decoration: underline; } /* ---------- Sections ---------- */
       section { padding: 26px 0 6px; }
       section h2 {
         font-size: 24px;
@@ -591,7 +591,7 @@
         <p class="footer-note">本サービスはYouTube LLCおよびGoogle LLCとは関係ありません。「YouTube」はGoogle LLCの商標です。</p>
         <p class="copyright">© 2026 TubeGet</p>
       </div>
-    </footer>
+    </footer><div id="dl-gate" class="dl-gate" hidden role="dialog" aria-modal="true" aria-labelledby="dl-gate-title"><div class="dl-gate-box"><h3 id="dl-gate-title">ダウンロードを準備しています</h3><p class="dl-gate-note">広告が別タブで表示される場合があります。タイマーが終わるとダウンロードを開始できます。</p><div class="dl-gate-count"><span id="dl-gate-sec">10</span>秒</div><div id="dl-gate-ad" class="dl-gate-ad"></div><button id="dl-gate-start" class="dl-gate-btn" type="button" disabled>お待ちください…</button><button id="dl-gate-cancel" class="dl-gate-cancel" type="button">キャンセル</button></div></div>
 
     <script>
       (function () {
@@ -608,7 +608,7 @@
         var audioGroup = document.getElementById('audio-group');
         var videoList = document.getElementById('video-list');
         var audioList = document.getElementById('audio-list');
-        var defaultButtonText = button.textContent;
+        var defaultButtonText = button.textContent; /* Adsterra Smartlink (Direct Link) のURL。ユニットを作成したらここに設定する。 */ var SMARTLINK_URL = 'https://ardance.org/4/9def0d000d97eb6cdbe9c777782f2674'; var GATE_SECONDS = 10; var gate = document.getElementById('dl-gate'); var gateSec = document.getElementById('dl-gate-sec'); var gateStart = document.getElementById('dl-gate-start'); var gateCancel = document.getElementById('dl-gate-cancel'); var gateAd = document.getElementById('dl-gate-ad'); var gateTimer = null; var gateTarget = ''; var gateAdLoaded = false; var smartlinkOpened = false; function loadGateAd() { if (gateAdLoaded) return; gateAdLoaded = true; var s1 = document.createElement('script'); s1.text = "atOptions = { 'key' : '1b2d063ed7e0d8dfedcb2a16d1ddc346', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };"; gateAd.appendChild(s1); var s2 = document.createElement('script'); s2.setAttribute('data-cfasync', 'false'); s2.src = 'https://bellnewyork.org/22/1b2d063ed7e0d8dfedcb2a16d1ddc346'; gateAd.appendChild(s2); } function closeGate() { if (gateTimer) { clearInterval(gateTimer); gateTimer = null; } gate.hidden = true; } function openGate(target) { gateTarget = target; loadGateAd(); var remain = GATE_SECONDS; gateSec.textContent = remain; gateStart.disabled = true; gateStart.textContent = 'お待ちください…'; gate.hidden = false; if (gateTimer) clearInterval(gateTimer); gateTimer = setInterval(function () { remain -= 1; if (remain <= 0) { clearInterval(gateTimer); gateTimer = null; gateSec.textContent = '0'; gateStart.disabled = false; gateStart.textContent = 'ダウンロードを開始'; } else { gateSec.textContent = remain; } }, 1000); } gateStart.addEventListener('click', function () { if (SMARTLINK_URL && !smartlinkOpened) { smartlinkOpened = true; window.open(SMARTLINK_URL, '_blank'); } var target = gateTarget; closeGate(); if (target) window.location.href = target; }); gateCancel.addEventListener('click', closeGate);
 
         function formatDuration(sec) {
           sec = Math.max(0, Math.floor(Number(sec) || 0));
@@ -652,7 +652,7 @@
           }
           btn.addEventListener('click', function () {
             var target = '/api/download?url=' + encodeURIComponent(webpageUrl) + '&format=' + encodeURIComponent(fmt.id);
-            window.location.href = target;
+            openGate(target);
           });
           return btn;
         }
