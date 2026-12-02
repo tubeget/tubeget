@@ -148,6 +148,48 @@ def sanitize_filename(name: str, ext: str) -> str:
     return f"{name}.{ext}"
 
 
+# ------------------------------------------------------------ yt-dlp access
+# YouTube often answers data-center IPs with a "Sign in to confirm you're
+# not a bot" challenge on the default web client. The alternative player
+# clients are not challenged the same way, so try them in order and use
+# the first one that answers.
+PLAYER_CLIENT_SETS = [["android"], ["ios"], ["tv"], ["web_safari"], ["web"]]
+
+
+def _client_opts(base: dict, clients: list) -> dict:
+    opts = dict(base)
+    opts["extractor_args"] = {"youtube": {"player_client": clients}}
+    return opts
+
+
+def fetch_info(url: str) -> dict:
+    base = {"quiet": True, "no_warnings": True, "noplaylist": True}
+    last_error = None
+    for clients in PLAYER_CLIENT_SETS:
+        try:
+            with yt_dlp.YoutubeDL(_client_opts(base, clients)) as ydl:
+                return ydl.extract_info(url, download=False)
+        except yt_dlp.utils.DownloadError as e:
+            last_error = e
+    raise last_error
+
+
+def download_with_clients(url: str, base_opts: dict, kind: str):
+    """Download trying each player client; return (info, file path)."""
+    last_error = None
+    for clients in PLAYER_CLIENT_SETS:
+        try:
+            with yt_dlp.YoutubeDL(_client_opts(base_opts, clients)) as ydl:
+                info = ydl.extract_info(url, download=True)
+                path = ydl.prepare_filename(info)
+                if kind == "mp3":
+                    path = str(Path(path).with_suffix(".mp3"))
+                return info, path
+        except yt_dlp.utils.DownloadError as e:
+            last_error = e
+    raise last_error
+
+
 # ---------------------------------------------------------------- app
 app = FastAPI(title="TubeGet API", docs_url=None, redoc_url=None)
 
@@ -168,9 +210,7 @@ def api_info(request: Request, url: str = Query(...)):
     if err:
         return JSONResponse({"error": err}, status_code=400)
     try:
-        with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True,
-                               "noplaylist": True}) as ydl:
-            info = ydl.extract_info(url, download=False)
+        info = fetch_info(url)
     except yt_dlp.utils.DownloadError as e:
         return JSONResponse(
             {"error": friendly_error(
@@ -225,11 +265,7 @@ def api_download(request: Request, url: str = Query(...),
         }]
 
     try:
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(url, download=True)
-            path = ydl.prepare_filename(info)
-            if kind == "mp3":
-                path = str(Path(path).with_suffix(".mp3"))
+        info, path = download_with_clients(url, ydl_opts, kind)
     except yt_dlp.utils.DownloadError as e:
         shutil.rmtree(tmpdir, ignore_errors=True)
         return JSONResponse(
