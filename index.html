@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <meta name="description" content="TubeGet is a free online downloader that lets you save YouTube videos as MP4 or MP3. No sign-up required — it works right in your browser." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TubeGet" />
+    <meta property="og:title" content="TubeGet | Free YouTube Video Downloader" />
+    <meta property="og:description" content="Download YouTube videos as MP4 or MP3 for free. No sign-up, nothing to install - works right in your browser, up to 1080p Full HD." />
+    <meta property="og:url" content="https://tubeget.onrender.com/" />
+    <meta property="og:image" content="https://tubeget.onrender.com/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TubeGet | Free YouTube Video Downloader" />
+    <meta name="twitter:description" content="Download YouTube videos as MP4 or MP3 for free. No sign-up, nothing to install." />
+    <meta name="twitter:image" content="https://tubeget.onrender.com/og-image.png" />
     <link rel="icon" href="data:," />
     <title>TubeGet | YouTube Video Downloader</title>
     <style>
@@ -219,6 +229,28 @@
         color: var(--ink-faint);
         text-align: left;
       }
+      .trust-badges {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        max-width: 720px;
+        margin: 16px auto 0;
+        padding: 0;
+      }
+      .trust-badges li {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 13.5px;
+      }
+      .trust-badges li::before {
+        content: "✓ ";
+        color: var(--accent);
+        font-weight: 700;
+      }
 
       /* ---------- Ad placeholder ---------- */
       .ad-slot {
@@ -394,6 +426,19 @@
       }
       details .answer p { margin: 0; }
 
+      /* ---------- Share ---------- */
+      .share-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+      .share-btn {
+        display: inline-block;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-weight: 700;
+        text-decoration: none;
+        color: #fff;
+      }
+      .share-x { background: #000; }
+      .share-fb { background: #1877f2; }
+
       /* ---------- Footer ---------- */
       footer {
         margin-top: 56px;
@@ -442,6 +487,7 @@
           <ul>
             <li><a href="index.html#howto">How to Use</a></li>
             <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="index.html#safety">Safety</a></li>
             <li><a href="terms.html">Terms of Service</a></li>
             <li><a href="privacy.html">Privacy Policy</a></li>
             <li><a href="contact.html">Contact</a></li>
@@ -453,7 +499,7 @@
     <main class="wrap">
       <!-- Hero / downloader -->
       <div class="hero">
-        <h1>YouTube Video Downloader</h1>
+        <h1>Free YouTube Video Downloader - Fast & Safe</h1>
         <p class="lead">Just paste a YouTube video URL to save it as an MP4 video or MP3 audio file. Free with no sign-up, and it works entirely in your browser on both desktop and mobile.</p>
 
         <form class="dl-form" id="dl-form" novalidate>
@@ -481,6 +527,12 @@
         </div>
 
         <p class="rights-note">Please use downloads only for content you own the rights to, or content you have permission from the rights holder to download.</p>
+        <ul class="trust-badges">
+          <li>100% Free</li>
+          <li>No sign-up</li>
+          <li>Nothing to install</li>
+          <li>No download history stored</li>
+        </ul>
       </div>
 
       <!-- Ad placeholder 1 -->
@@ -567,6 +619,35 @@
         </ul>
       </section>
 
+      <!-- Safety -->
+      <section id="safety">
+        <h2>Safe by Design</h2>
+        <ul class="features">
+          <li>
+            <h3><span class="tick">✓</span>Nothing to install</h3>
+            <p>TubeGet runs entirely in your browser. There are no apps, extensions, or executable files to download, so there is nothing that can bundle unwanted software onto your device.</p>
+          </li>
+          <li>
+            <h3><span class="tick">✓</span>No account, no personal data</h3>
+            <p>We never ask for your name, email address, or password. There is no registration form and no login - just paste a URL and download.</p>
+          </li>
+          <li>
+            <h3><span class="tick">✓</span>Your URLs stay private</h3>
+            <p>The URLs you enter and your download history are not stored on our servers. Files are generated on demand for your download and deleted from the server right after delivery.</p>
+          </li>
+          <li>
+            <h3><span class="tick">✓</span>Encrypted connection</h3>
+            <p>Every page and download on TubeGet is served over HTTPS, so your connection is encrypted end to end.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Browsers -->
+      <section id="browsers">
+        <h2>Works in Every Major Browser</h2>
+        <p>TubeGet works in Google Chrome, Mozilla Firefox, Safari, Microsoft Edge, and Opera - on Windows, Mac, Android, and iPhone. If you can open a web page, you can use TubeGet. No plugins or extensions are required.</p>
+      </section>
+
       <!-- Ad slot 2 (before the FAQ): paste the Adsterra banner ad code (728x90 etc.) inside this div -->
       <div class="ad-slot">
         <script>
@@ -627,9 +708,25 @@
               <p>A higher number means better sound quality, but also a larger file size. For videos mainly of speech or narration, 128kbps is usually enough; if you want to enjoy music in good quality, 320kbps is recommended.</p>
             </div>
           </details>
+          <details>
+            <summary>Is TubeGet safe to use?</summary>
+            <div class="answer">
+              <p>Yes. TubeGet runs entirely in your browser - there is nothing to install, no account to create, and we do not store the URLs you enter or your download history. All connections use HTTPS. As with any downloader, please only download content you own or have permission to save.</p>
+            </div>
+          </details>
         </div>
       </section>
     </main>
+
+    <!-- Share -->
+    <section id="share" class="wrap">
+      <h2>Share TubeGet</h2>
+      <p>If TubeGet helped you, share it with your friends.</p>
+      <div class="share-buttons">
+        <a class="share-btn share-x" href="https://twitter.com/intent/tweet?text=TubeGet%20-%20Free%20YouTube%20Video%20Downloader%20(MP4%20%26%20MP3)%2C%20no%20sign-up&url=https%3A%2F%2Ftubeget.onrender.com%2F" target="_blank" rel="noopener noreferrer">Share on X</a>
+        <a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftubeget.onrender.com%2F" target="_blank" rel="noopener noreferrer">Share on Facebook</a>
+      </div>
+    </section>
 
     <footer>
       <div class="wrap footer-inner">
