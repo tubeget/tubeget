@@ -350,29 +350,6 @@ def health():
     return {"status": "ok"}
 
 
-@app.get("/api/egress")
-def egress():
-    """Diagnostic: report the exit IP with and without the proxy."""
-    import urllib.request
-
-    def fetch(proxy_url: str | None) -> str:
-        try:
-            if proxy_url:
-                opener = urllib.request.build_opener(urllib.request.ProxyHandler(
-                    {"http": proxy_url, "https": proxy_url}))
-            else:
-                opener = urllib.request.build_opener()
-            with opener.open("https://api.ipify.org?format=json",
-                             timeout=10) as r:
-                return r.read().decode("utf-8", "replace")[:200]
-        except Exception as e:  # diagnostic endpoint: report the failure
-            return f"ERROR: {type(e).__name__}: {e}"[:200]
-
-    proxy = os.environ.get("PROXY_URL", "").strip()
-    return {"direct": fetch(None),
-            "via_proxy": fetch(proxy) if proxy else "PROXY_URL not set"}
-
-
 # Static frontend (must be mounted last so /api/* wins)
 app.mount("/", StaticFiles(directory=SITE_ROOT, html=True), name="static")
 
